@@ -21,7 +21,7 @@ Lee y organiza documentos, libros, manga y cómics desde tu dispositivo o desde 
 ![Status](https://img.shields.io/badge/status-En%20desarrollo-orange)
 
 <!-- BOTÓN DE DESCARGA: sustituye USUARIO por tu nombre de usuario de GitHub cuando publiques una versión -->
-<a href="https://github.com/USUARIO/gatsu-android/releases/latest">
+<a href="https://github.com/EvR-X/gatsu-android/releases/latest">
   <img src="https://img.shields.io/badge/Descargar-Gatsu-8B78D6?style=for-the-badge&logo=android&logoColor=white" alt="Descargar Gatsu">
 </a>
 
