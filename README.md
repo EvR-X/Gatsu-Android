@@ -20,8 +20,8 @@ Lee y organiza documentos, libros, manga y cómics desde tu dispositivo o desde 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Status](https://img.shields.io/badge/status-En%20desarrollo-orange)
 
-<!-- BOTÓN DE DESCARGA: sustituye USUARIO por tu nombre de usuario de GitHub cuando publiques una versión -->
-<a href="https://github.com/EvR-X/gatsu-android/releases/latest">
+<!-- BOTÓN DE DESCARGA: apunta a la última versión publicada en Releases -->
+<a href="https://github.com/EvR-X/Gatsu-Android/releases/latest">
   <img src="https://img.shields.io/badge/Descargar-Gatsu-8B78D6?style=for-the-badge&logo=android&logoColor=white" alt="Descargar Gatsu">
 </a>
 
@@ -146,7 +146,7 @@ Cuando publiques una versión:
 
 **Todavía no hay una versión estable disponible.**
 
-Las versiones publicadas estarán disponibles en la sección de [Releases](https://github.com/USUARIO/gatsu-android/releases).
+Las versiones publicadas estarán disponibles en la sección de [Releases](https://github.com/EvR-X/Gatsu-Android/releases).
 
 ## Privacidad y permisos
 
