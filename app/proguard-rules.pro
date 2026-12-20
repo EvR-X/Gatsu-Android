@@ -1,0 +1,1 @@
+-keep class com.evrx.gatsu.reader.rar.RarNative { *; }
