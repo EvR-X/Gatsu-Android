@@ -18,6 +18,7 @@ data class ReadingPreferences(
     val continuous: Boolean = false,
     val resume: Boolean = true,
     val rememberFolder: Boolean = true,
+    val automaticUpdates: Boolean = true,
     val lastFolder: String? = null
 )
 
@@ -29,6 +30,7 @@ class PreferencesRepository(private val context: Context) {
     private val continuousKey = booleanPreferencesKey("continuous")
     private val resumeKey = booleanPreferencesKey("resume")
     private val rememberFolderKey = booleanPreferencesKey("remember_folder")
+    private val automaticUpdatesKey = booleanPreferencesKey("automatic_updates")
     private val lastFolderKey = stringPreferencesKey("last_folder_uri")
 
     val preferences: Flow<ReadingPreferences> = context.dataStore.data.map { prefs ->
@@ -40,6 +42,7 @@ class PreferencesRepository(private val context: Context) {
             continuous = prefs[continuousKey] ?: false,
             resume = prefs[resumeKey] ?: true,
             rememberFolder = prefs[rememberFolderKey] ?: true,
+            automaticUpdates = prefs[automaticUpdatesKey] ?: true,
             lastFolder = prefs[lastFolderKey]
         )
     }
@@ -51,6 +54,7 @@ class PreferencesRepository(private val context: Context) {
     suspend fun setContinuous(value: Boolean) = context.dataStore.edit { it[continuousKey] = value }
     suspend fun setResume(value: Boolean) = context.dataStore.edit { it[resumeKey] = value }
     suspend fun setRememberFolder(value: Boolean) = context.dataStore.edit { it[rememberFolderKey] = value }
+    suspend fun setAutomaticUpdates(value: Boolean) = context.dataStore.edit { it[automaticUpdatesKey] = value }
     suspend fun setLastFolder(value: String?) = context.dataStore.edit {
         if (value == null) it.remove(lastFolderKey) else it[lastFolderKey] = value
     }

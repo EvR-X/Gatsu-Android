@@ -17,6 +17,9 @@ import androidx.navigation.navArgument
 import com.evrx.gatsu.data.PreferencesRepository
 import com.evrx.gatsu.ui.theme.GatsuTheme
 import com.evrx.gatsu.ui.screens.*
+import com.evrx.gatsu.update.GatsuUpdate
+import com.evrx.gatsu.update.GatsuUpdater
+import kotlinx.coroutines.launch
 
 @Composable
 fun GatsuApp(incomingUri: Uri? = null) {
@@ -24,6 +27,8 @@ fun GatsuApp(incomingUri: Uri? = null) {
     val preferencesRepository = remember { PreferencesRepository(context) }
     val preferences by preferencesRepository.preferences.collectAsState(initial = null)
     val navController = rememberNavController()
+    val scope = rememberCoroutineScope()
+    var availableUpdate by remember { mutableStateOf<GatsuUpdate?>(null) }
 
     LaunchedEffect(incomingUri) {
         incomingUri?.let {
@@ -31,7 +36,37 @@ fun GatsuApp(incomingUri: Uri? = null) {
         }
     }
 
+    LaunchedEffect(preferences?.automaticUpdates) {
+        if (preferences?.automaticUpdates == true) {
+            availableUpdate = GatsuUpdater.check(context)
+        }
+    }
+
     GatsuTheme(theme = preferences?.theme ?: "system") {
+        availableUpdate?.let { update ->
+            AlertDialog(
+                onDismissRequest = { availableUpdate = null },
+                title = { Text("Actualización disponible") },
+                text = { Text("Gatsu ${update.versionName} está disponible.") },
+                confirmButton = {
+                    TextButton(onClick = {
+                        val found = availableUpdate
+                        availableUpdate = null
+                        if (found != null) {
+                            scope.launch {
+                                val apk = GatsuUpdater.download(context, found)
+                                if (apk != null && context is android.app.Activity) {
+                                    GatsuUpdater.install(context, apk)
+                                }
+                            }
+                        }
+                    }) { Text("Actualizar") }
+                },
+                dismissButton = {
+                    TextButton(onClick = { availableUpdate = null }) { Text("Ahora no") }
+                }
+            )
+        }
         Scaffold(
             bottomBar = {
                 val route = navController.currentBackStackEntryAsState().value?.destination?.route

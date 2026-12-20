@@ -12,16 +12,31 @@ android {
         applicationId = "com.evrx.gatsu"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64") }
+        val certSha = providers.environmentVariable("GATSU_CERT_SHA256").orElse("").get()
+        buildConfigField("String", "GATSU_CERT_SHA256", "\"${certSha.replace("\"", "")}\"")
+    }
+
+    signingConfigs {
+        val keystorePath = providers.environmentVariable("GATSU_KEYSTORE_PATH").orElse("").get()
+        if (keystorePath.isNotBlank()) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = providers.environmentVariable("GATSU_KEYSTORE_PASSWORD").orElse("").get()
+                keyAlias = providers.environmentVariable("GATSU_KEYSTORE_ALIAS").orElse("gatsu").get()
+                keyPassword = providers.environmentVariable("GATSU_KEYSTORE_PASSWORD").orElse("").get()
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            signingConfigs.findByName("release")?.let { signingConfig = it }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -33,7 +48,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
     externalNativeBuild {
         cmake { path = file("src/main/cpp/CMakeLists.txt"); version = "3.22.1" }
     }

@@ -30,6 +30,7 @@ OpenDocument.core renderiza una vista HTML local en modo solo lectura. La fideli
 - Lectores reales para PDF, EPUB, CBZ, TXT, imágenes y OOXML.
 - Navegación entre capítulos EPUB y páginas/vistas renderizadas de Office.
 - Hoja inferior de opciones y diálogo para reanudar la lectura.
+- Actualizaciones opcionales desde GitHub Releases, con confirmación antes de instalar.
 - Estado vacío y mensajes comprensibles para formatos no disponibles.
 
 Gatsu no incluye cuentas, publicidad, pagos, NAS, servidores locales ni conexiones remotas.
@@ -76,8 +77,9 @@ bindings JNI para todas las ABI soportadas y enlaza con páginas de 16 KB.
 
 ## Privacidad
 
-- Todo el procesamiento se realiza en el dispositivo.
-- La app no solicita permiso de Internet y desactiva la copia de seguridad del historial.
+- Todo el procesamiento de documentos se realiza en el dispositivo.
+- Solo las comprobaciones de actualización usan Internet; pueden desactivarse en Ajustes.
+- La app desactiva la copia de seguridad del historial.
 - Gatsu no modifica ni sube los documentos.
 - No recopila datos personales ni utiliza servicios externos.
 
