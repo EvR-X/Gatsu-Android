@@ -52,7 +52,7 @@ El proyecto usa MVVM ligero, coroutines, Flow y una capa de datos local. Los doc
 
 - Android Studio Ladybug o posterior.
 - JDK 17.
-- Android SDK Platform 37, Build Tools 37.0.0, NDK 28.2.13676358 y CMake 3.22.1.
+- Android SDK Platform 36, Build Tools 36.0.0, NDK 28.2.13676358 y CMake 3.22.1.
 - Dispositivo o emulador con Android 8.0 (API 26) o superior.
 
 ## Compilar

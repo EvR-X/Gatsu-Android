@@ -6,12 +6,12 @@ plugins {
 
 android {
     namespace = "com.evrx.gatsu"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.evrx.gatsu"
         minSdk = 26
-        targetSdk = 37
+        targetSdk = 36
         versionCode = 2
         versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
